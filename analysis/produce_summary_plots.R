@@ -1,10 +1,8 @@
-df <- read_csv("data_hic_RPHI.csv") %>%
+df <- read_csv("data/data_hic_RPHI.csv") %>%
   mutate(
     Age_Category = factor(
       Age_Category,
-      levels = Age_Levels
-    )
-  )
+      levels = Age_Levels))
 
 #####################################################################
 # Produce figures
@@ -189,19 +187,16 @@ saveRDS(p1, "figures/proportion_nonIFV_combined.rds")
 
 ggsave("figures/proportion_nonIFV_combined.png", height = 6, width = 11)
 
-
-ggplot(df, aes(x = Age_Category, y = nonIFV_Total/Combined_Total)) +
-  geom_line(aes(group = Study_ID))+
+p2 <- ggplot(df, aes(x = Age_Category, y = nonIFV_Total/Combined_Total)) +
+  geom_line(aes(group = Study_ID, col = Study_ID))+
   geom_point(
     aes(
-      #colour = Study_ID,
+      colour = Study_ID,
       size = Combined_Total
     ),
     width = 0.35,
     height = 0,
-    alpha = 0.75,
-    fill = "gray30",
-    col = "gray30"
+    alpha = 0.75
   ) +
   # scale_y_continuous(
   #   trans = "log10",
@@ -219,7 +214,13 @@ ggplot(df, aes(x = Age_Category, y = nonIFV_Total/Combined_Total)) +
   theme_minimal(base_size = 14) +
   theme(
     axis.text.x = element_text(angle = 30, hjust = 1)) +
-  th
+  th +
+  scale_color_manual(values = cols1)
+
+p2
+
+saveRDS(p2, "figures/proportion_nonIFV_combined_cols.rds")
+ggsave("figures/proportion_nonIFV_combined_cols.png", height = 6, width = 11)
 
 # ---- PLOTS FOR ALL STUDIES WITH RSV -----
 df_rsv <- hic_burden %>%

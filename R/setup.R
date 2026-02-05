@@ -5,6 +5,7 @@ library(ggplot2)
 library(lme4)
 library(forestploter)
 library(grid)
+library(colorspace)
 
 tm <- forest_theme(base_size = 12,
                    refline_col = "darkred",
@@ -13,6 +14,17 @@ tm <- forest_theme(base_size = 12,
                    # Graphical parameters of diamond shaped summary CI
                    summary_fill = "#006400",
                    summary_col = "#006400")
+
+
+cols1 <- c(
+  "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
+  "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf",
+  "#393b79", "#637939", "#8c6d31", "#843c39", "#7b4173",
+  "#5254a3", "#6b6ecf", "#9c9ede", "#8ca252", "#b5cf6b",
+  "#cedb9c", "#bd9e39", "#e7ba52", "#e7cb94", "#ad494a",
+  "#d6616b", "#e7969c", "#a55194", "#ce6dbd"
+)
+
 
 Age_Levels <- c(
   "Infant",
