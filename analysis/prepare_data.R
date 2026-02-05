@@ -97,9 +97,11 @@ write_csv(df_all, "data/data_hic_all.csv")
 
 ######################################################################
 ### prepare data: studies with all 4 pathogens (hospitalisation only)
+# includes admissions to hosp (from ED or unspecified) and ICU
+# excludes outpatient or ED only visits w/o admission
 ######################################################################
 
 df_hosp <- df %>%
-  filter(Severity %in% c("HOS-RI", "ICU-RI", "ED-RI"))
+  filter(Severity %in% c("HOS-RI", "ICU-RI", "ED-RI", "ED-RI-ADM"))
 
 write_csv(df_hosp, "data/data_hic_hosp.csv")
