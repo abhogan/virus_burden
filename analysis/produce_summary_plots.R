@@ -106,7 +106,7 @@ ggplot(df_long, aes(x = Age_Category, y = Ratio)) +
   labs(
     #title = "Ratio of non-influenza to influenza medically attended \ninfections by age group in high-income countries",
     x = "Age Category",
-    y = "ratio of positive cases relative to\ninfluenza (log10 scale)",
+    y = "Ratio of positive cases relative to\ninfluenza (log10 scale)",
     #color = "Study ID",
     size = "Number of positive cases"
   ) +
@@ -138,7 +138,7 @@ ggplot(df, aes(x = Age_Category, y = nonIFV_IFV_ratio)) +
   labs(
     #title = "Non-influenza : influenza medically attended detections \nby age group in high-income countries",
     x = "Age Category",
-    y = "ratio of positive non-influenza cases\nrelative to influenza (log10 scale)",
+    y = "Ratio of positive non-influenza cases\nrelative to influenza (log10 scale)",
     #color = "Study ID",
     size = "Number of positive cases"
   ) +

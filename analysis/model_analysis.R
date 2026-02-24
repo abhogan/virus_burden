@@ -120,12 +120,12 @@ ggsave("figures/fit_data_points.png", height = 12, width = 10)
 # ==========================================================
 ### Combine Forest Plot and Illustrate Model Fit ###
 # ==========================================================
-
+## Forest Plot Settings
 ggsave(
   "figures/.tmp_forest_panel.png",
   ggplotify::as.ggplot(forestplot_main_plot),
-  width = 15.2,
-  height = 14.1,
+  width = 14.8,
+  height = 13,
   dpi = 600,
   bg = "white"
 )
@@ -149,68 +149,61 @@ illustrate_model_fit_combined <- p1 +
     axis.text.y = element_text(size = 14),
     legend.title = element_text(size = 12),
     legend.text = element_text(size = 12),
-    legend.box.spacing = unit(2.5, "pt"),
+    legend.box.spacing = unit(2.2, "pt"),
     legend.margin = margin(0, 0, 0, 0),
     legend.spacing.x = unit(2, "pt")
   )
 
+# Model Fit Plot Settings
 ggsave(
   "figures/.tmp_fit_panel.png",
   illustrate_model_fit_combined,
-  width = 6.5,
+  width = 5.5,
   height = 4,
   dpi = 600,
   bg = "white"
 )
 
+# read updated plot settings
 imgA <- image_read("figures/.tmp_forest_panel.png")
 imgB <- image_read("figures/.tmp_fit_panel.png")
 
+
+# Trim background & set to white
 imgA <- image_trim(image_background(imgA, "white", flatten = TRUE))
 imgB <- image_trim(image_background(imgB, "white", flatten = TRUE))
 
-target_h <- max(image_info(imgA)$height, image_info(imgB)$height)
-imgA <- image_extent(
-  imgA,
-  geometry = paste0(image_info(imgA)$width, "x", target_h),
-  gravity = "center",
-  color = "white"
-)
-imgB <- image_extent(
-  imgB,
-  geometry = paste0(image_info(imgB)$width, "x", target_h),
-  gravity = "center",
-  color = "white"
-)
+# create dimensions of comb plot
+target_w <- max(image_info(imgA)$width, image_info(imgB)$width)
+format_panel <- function(img, label, target_w) {
+  img %>%
+    image_extent(
+      geometry = paste0(target_w, "x", image_info(.)$height),
+      gravity = "center",
+      color = "white"
+    ) %>%
+    image_border(color = "white", geometry = "10x10") %>%
+    image_annotate(
+      label,
+      size = 130,
+      color = "black",
+      font = "sans",
+      location = "+18+12",
+      gravity = "northwest"
+    )
+}
 
-imgA <- image_border(imgA, color = "white", geometry = "5x4")
-imgB <- image_border(imgB, color = "white", geometry = "5x4")
-gap <- image_blank(width = 180, height = target_h, color = "white")
-combined <- image_append(c(imgA, gap, imgB), stack = FALSE)
+imgA <- format_panel(imgA, "A", target_w)
+imgB <- format_panel(imgB, "B", target_w)
 
-bottom_margin <- 190
-combined <- image_extent(
-  combined,
-  geometry = paste0(image_info(combined)$width, "x", image_info(combined)$height + bottom_margin),
-  gravity = "north",
-  color = "white"
-)
+#set gap between plots
+v_gap <- image_blank(width = target_w, height = 50, color = "white")
 
-wA <- image_info(imgA)$width
-wG <- image_info(gap)$width
-wB <- image_info(imgB)$width
-xA <- wA/2
-xB <- wA + wG + wB/2
-y <- target_h + 24
+# combine plots with gap in a vertical stack
+combined <- image_append(c(imgA, v_gap, imgB), stack = TRUE)
 
-combined <- image_annotate(
-  combined, "A)", size = 150, color = "black",
-  location = paste0("+", round(xA - 52), "+", round(y)), gravity = "northwest"
-)
-combined <- image_annotate(
-  combined, "B)", size = 150, color = "black",
-  location = paste0("+", round(xB - 52), "+", round(y)), gravity = "northwest"
-)
-
+# write new comb plot
 image_write(combined, "figures/Figure_combined.png", format = "png")
+
+# remove temp plots
 file.remove("figures/.tmp_forest_panel.png", "figures/.tmp_fit_panel.png")
