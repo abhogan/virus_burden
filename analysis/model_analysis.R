@@ -50,12 +50,16 @@ p2 <- p1 +
   geom_errorbar(data = out_absolute, aes(x = Age_Category, ymin = Lower, ymax= Upper), col = "red3", width= 0.3)
 p2
 
-ggsave("figures/illustrate_model_fit.png", p2, height = 6, width = 10)
+illustrate_model_fit <- p2
+print(illustrate_model_fit)
+
+
+ggsave("figures/illustrate_model_fit.png", illustrate_model_fit, height = 6, width = 10, dpi=300, bg="white")
 
 out[1,] <- c("Infant", 1, 1, 1)
 
 # determine width of CI plot column
-out$` ` <- paste(rep(" ", 30), collapse = " ")
+out$` ` <- paste(rep(" ", 18), collapse = " ")
 
 # format the OR and CI numbers column
 out <- out %>%
@@ -67,7 +71,7 @@ out <- out %>%
   rename(`Age Category` = Age_Category)
 
 # Create the plot
-p <- forestploter::forest(out[,c(1,5,6)],
+forestplot_main_plot <- forestploter::forest(out[,c(1,5,6)],
                           est = out$Estimate,
                           lower = out$Lower,
                           upper = out$Upper,
@@ -77,8 +81,9 @@ p <- forestploter::forest(out[,c(1,5,6)],
                           ticks_at = c(0,0.25,0.5,0.75,1),
                           theme = tm)
 
-p
-ggsave("figures/forestplot_main.png", p, height = 6, width = 10)
+print(forestplot_main_plot)
+ggsave("figures/forestplot_main.png", forestplot_main_plot, height = 6, width = 10, dpi=300, bg="white")
+
 
 
 showfit <- predict(fit_4virus, type = "link", se.fit = TRUE)
@@ -110,26 +115,102 @@ ggplot(data = dat_reformat, aes(x= value, y = rownum)) +
         axis.text.y = element_text(size = 13)) +
   th
 
-# ggplot(data = showfit, aes(x= nonIFV_Total/Combined_Total, y = rownum)) +
-#   geom_point(col = 'red3') +
-#   geom_point(aes(x = plogis(fit), y = rownum), col = "blue2") +
-#   geom_errorbarh(aes(xmin = plogis(lower), xmax = plogis(upper)), col = "blue2") +
-#   labs(x = "probability",
-#        y = "observation (ordered)") +
-#   scale_y_continuous(breaks = c(1:76),
-#                      labels = ages, trans = "reverse") +
-#   theme(axis.text.x = element_text(size = 13),
-#         axis.text.y = element_text(size = 13)) +
-#   th
-
 ggsave("figures/fit_data_points.png", height = 12, width = 10)
 
+# ==========================================================
+### Combine Forest Plot and Illustrate Model Fit ###
+# ==========================================================
 
+ggsave(
+  "figures/.tmp_forest_panel.png",
+  ggplotify::as.ggplot(forestplot_main_plot),
+  width = 15.2,
+  height = 14.1,
+  dpi = 600,
+  bg = "white"
+)
 
+# Narrower legend for combined panel B
+illustrate_model_fit_combined <- p1 +
+  geom_point(data = out_absolute, aes(x = Age_Category, y = Estimate), size = 2.0, col = "red3") +
+  geom_errorbar(
+    data = out_absolute,
+    aes(x = Age_Category, ymin = Lower, ymax = Upper),
+    col = "red3",
+    width = 0.24,
+    linewidth = 0.55
+  ) +
+  scale_size_continuous(range = c(0.9, 3.6)) +
+  labs(size = "Number of\npositive\ncases") +
+  theme(
+    axis.title.x = element_text(size = 14),
+    axis.title.y = element_text(size = 14),
+    axis.text.x = element_text(size = 12),
+    axis.text.y = element_text(size = 14),
+    legend.title = element_text(size = 12),
+    legend.text = element_text(size = 12),
+    legend.box.spacing = unit(2.5, "pt"),
+    legend.margin = margin(0, 0, 0, 0),
+    legend.spacing.x = unit(2, "pt")
+  )
 
-#####################################################################
-# sensitivity 1. if we broaden criteria to retain all studies with at least 2 viruses
-# model relationship between each non-influenza to influenza - is it different?
+ggsave(
+  "figures/.tmp_fit_panel.png",
+  illustrate_model_fit_combined,
+  width = 6.5,
+  height = 4,
+  dpi = 600,
+  bg = "white"
+)
 
-#####################################################################
-# sensitivity 2.
+imgA <- image_read("figures/.tmp_forest_panel.png")
+imgB <- image_read("figures/.tmp_fit_panel.png")
+
+imgA <- image_trim(image_background(imgA, "white", flatten = TRUE))
+imgB <- image_trim(image_background(imgB, "white", flatten = TRUE))
+
+target_h <- max(image_info(imgA)$height, image_info(imgB)$height)
+imgA <- image_extent(
+  imgA,
+  geometry = paste0(image_info(imgA)$width, "x", target_h),
+  gravity = "center",
+  color = "white"
+)
+imgB <- image_extent(
+  imgB,
+  geometry = paste0(image_info(imgB)$width, "x", target_h),
+  gravity = "center",
+  color = "white"
+)
+
+imgA <- image_border(imgA, color = "white", geometry = "5x4")
+imgB <- image_border(imgB, color = "white", geometry = "5x4")
+gap <- image_blank(width = 180, height = target_h, color = "white")
+combined <- image_append(c(imgA, gap, imgB), stack = FALSE)
+
+bottom_margin <- 190
+combined <- image_extent(
+  combined,
+  geometry = paste0(image_info(combined)$width, "x", image_info(combined)$height + bottom_margin),
+  gravity = "north",
+  color = "white"
+)
+
+wA <- image_info(imgA)$width
+wG <- image_info(gap)$width
+wB <- image_info(imgB)$width
+xA <- wA/2
+xB <- wA + wG + wB/2
+y <- target_h + 24
+
+combined <- image_annotate(
+  combined, "A)", size = 150, color = "black",
+  location = paste0("+", round(xA - 52), "+", round(y)), gravity = "northwest"
+)
+combined <- image_annotate(
+  combined, "B)", size = 150, color = "black",
+  location = paste0("+", round(xB - 52), "+", round(y)), gravity = "northwest"
+)
+
+image_write(combined, "figures/Figure_combined.png", format = "png")
+file.remove("figures/.tmp_forest_panel.png", "figures/.tmp_fit_panel.png")

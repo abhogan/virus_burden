@@ -172,7 +172,7 @@ p1 <- ggplot(df, aes(x = Age_Category, y = nonIFV_Total/Combined_Total)) +
   labs(
     #title = "Non-influenza : influenza medically attended detections \nby age group in high-income countries",
     x = "Age Category",
-    y = "proportion of total cases\nthat are non-influenza",
+    y = "Proportion of total cases\nthat are non-influenza",
     #color = "Study ID",
     size = "Number of positive cases"
   ) +
