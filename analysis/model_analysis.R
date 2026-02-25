@@ -143,10 +143,10 @@ illustrate_model_fit_combined <- p1 +
   scale_size_continuous(range = c(0.9, 3.6)) +
   labs(size = "Number of\npositive\ncases") +
   theme(
-    axis.title.x = element_text(size = 14),
-    axis.title.y = element_text(size = 14),
+    axis.title.x = element_text(size = 12),
+    axis.title.y = element_text(size = 12),
     axis.text.x = element_text(size = 12),
-    axis.text.y = element_text(size = 14),
+    axis.text.y = element_text(size = 12),
     legend.title = element_text(size = 12),
     legend.text = element_text(size = 12),
     legend.box.spacing = unit(2.2, "pt"),
@@ -158,8 +158,8 @@ illustrate_model_fit_combined <- p1 +
 ggsave(
   "figures/.tmp_fit_panel.png",
   illustrate_model_fit_combined,
-  width = 5.5,
-  height = 4,
+  width = 6.5,
+  height = 3.5,
   dpi = 600,
   bg = "white"
 )
