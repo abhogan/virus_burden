@@ -83,6 +83,72 @@ df_long <- df %>%
     ),
     Author_Year = paste0(Author, " (", Year, ")"))
 
+#----- Plot: ratio between non-influenza viruses(separate) and influenza -----
+ggplot(df_long, aes(x = Age_Category, y = Ratio)) +
+  geom_jitter(
+    aes(
+      #colour = Study_ID,
+      size = Combined_Total
+    ),
+    width = 0.35,
+    height = 0,
+    alpha = 0.75,
+    fill = "gray30",
+    col = "gray30"
+  ) +
+  facet_wrap(~ Virus, nrow = 1) +
+  scale_y_continuous(
+    trans = "log10",
+    breaks = c(0.001, 0.01, 0.1, 0.5, 1, 2, 5, 10, 20),
+    labels = scales::label_number()
+  ) +
+  scale_size_continuous(range = c(1.5, 6)) +
+  labs(
+    #title = "Ratio of non-influenza to influenza medically attended \ninfections by age group in high-income countries",
+    x = "Age Category",
+    y = "Ratio of positive cases relative to\ninfluenza (log10 scale)",
+    #color = "Study ID",
+    size = "Number of positive cases"
+  ) +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1)) +
+  th
+
+ggsave("figures/relative_influenza_separate.png", height = 5, width = 13)
+
+#----- Plot: ratio between non-influenza viruses (combined) and influenza -----
+ggplot(df, aes(x = Age_Category, y = nonIFV_IFV_ratio)) +
+  geom_jitter(
+    aes(
+      #colour = Study_ID,
+      size = Combined_Total
+    ),
+    width = 0.35,
+    height = 0,
+    alpha = 0.75,
+    fill = "gray30",
+    col = "gray30"
+  ) +
+  scale_y_continuous(
+    trans = "log10",
+    breaks = c(0.01, 0.1, 0.5, 1, 2, 5, 10, 20),
+    labels = scales::label_number()
+  ) +
+  scale_size_continuous(range = c(1.5, 6)) +
+  labs(
+    #title = "Non-influenza : influenza medically attended detections \nby age group in high-income countries",
+    x = "Age Category",
+    y = "Ratio of positive non-influenza cases\nrelative to influenza (log10 scale)",
+    #color = "Study ID",
+    size = "Number of positive cases"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1)) +
+  th
+
+ggsave("figures/relative_influenza_combined.png", height = 6, width = 11)
+
 #----- Plot: proportion of total viruses that are non-influenza -----
 p1 <- ggplot(df, aes(x = Age_Category, y = nonIFV_Total/Combined_Total)) +
   #geom_line(aes(group = Study_ID))+
@@ -106,7 +172,7 @@ p1 <- ggplot(df, aes(x = Age_Category, y = nonIFV_Total/Combined_Total)) +
   labs(
     #title = "Non-influenza : influenza medically attended detections \nby age group in high-income countries",
     x = "Age Category",
-    y = "proportion of total cases\nthat are non-influenza",
+    y = "Proportion of total cases\nthat are non-influenza",
     #color = "Study ID",
     size = "Number of positive cases"
   ) +

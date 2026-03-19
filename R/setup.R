@@ -2,10 +2,11 @@ library(tidyverse)
 library(dplyr)
 library(tidyr)
 library(ggplot2)
+library(ggpubr)
 library(lme4)
 library(forestploter)
 library(grid)
-library(colorspace)
+library(magick)
 
 tm <- forest_theme(base_size = 12,
                    refline_col = "darkred",

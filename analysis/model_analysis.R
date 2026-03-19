@@ -50,12 +50,16 @@ p2 <- p1 +
   geom_errorbar(data = out_absolute, aes(x = Age_Category, ymin = Lower, ymax= Upper), col = "red3", width= 0.3)
 p2
 
-ggsave("figures/illustrate_model_fit.png", p2, height = 6, width = 10)
+illustrate_model_fit <- p2
+print(illustrate_model_fit)
+
+
+ggsave("figures/illustrate_model_fit.png", illustrate_model_fit, height = 6, width = 10, dpi=300, bg="white")
 
 out[1,] <- c("Infant", 1, 1, 1)
 
 # determine width of CI plot column
-out$` ` <- paste(rep(" ", 30), collapse = " ")
+out$` ` <- paste(rep(" ", 18), collapse = " ")
 
 # format the OR and CI numbers column
 out <- out %>%
@@ -67,7 +71,7 @@ out <- out %>%
   rename(`Age Category` = Age_Category)
 
 # Create the plot
-p <- forestploter::forest(out[,c(1,5,6)],
+forestplot_main_plot <- forestploter::forest(out[,c(1,5,6)],
                           est = out$Estimate,
                           lower = out$Lower,
                           upper = out$Upper,
@@ -77,8 +81,9 @@ p <- forestploter::forest(out[,c(1,5,6)],
                           ticks_at = c(0,0.25,0.5,0.75,1),
                           theme = tm)
 
-p
-ggsave("figures/forestplot_main.png", p, height = 6, width = 10)
+print(forestplot_main_plot)
+ggsave("figures/forestplot_main.png", forestplot_main_plot, height = 6, width = 10, dpi=300, bg="white")
+
 
 
 showfit <- predict(fit_4virus, type = "link", se.fit = TRUE)
@@ -111,3 +116,94 @@ ggplot(data = dat_reformat, aes(x= value, y = rownum)) +
   th
 
 ggsave("figures/fit_data_points.png", height = 12, width = 10)
+
+# ==========================================================
+### Combine Forest Plot and Illustrate Model Fit ###
+# ==========================================================
+## Forest Plot Settings
+ggsave(
+  "figures/.tmp_forest_panel.png",
+  ggplotify::as.ggplot(forestplot_main_plot),
+  width = 14.8,
+  height = 13,
+  dpi = 600,
+  bg = "white"
+)
+
+# Narrower legend for combined panel B
+illustrate_model_fit_combined <- p1 +
+  geom_point(data = out_absolute, aes(x = Age_Category, y = Estimate), size = 2.0, col = "red3") +
+  geom_errorbar(
+    data = out_absolute,
+    aes(x = Age_Category, ymin = Lower, ymax = Upper),
+    col = "red3",
+    width = 0.24,
+    linewidth = 0.55
+  ) +
+  scale_size_continuous(range = c(0.9, 3.6)) +
+  labs(size = "Number of\npositive\ncases") +
+  theme(
+    axis.title.x = element_text(size = 12),
+    axis.title.y = element_text(size = 12),
+    axis.text.x = element_text(size = 12),
+    axis.text.y = element_text(size = 12),
+    legend.title = element_text(size = 12),
+    legend.text = element_text(size = 12),
+    legend.box.spacing = unit(2.2, "pt"),
+    legend.margin = margin(0, 0, 0, 0),
+    legend.spacing.x = unit(2, "pt")
+  )
+
+# Model Fit Plot Settings
+ggsave(
+  "figures/.tmp_fit_panel.png",
+  illustrate_model_fit_combined,
+  width = 6.5,
+  height = 3.5,
+  dpi = 600,
+  bg = "white"
+)
+
+# read updated plot settings
+imgA <- image_read("figures/.tmp_forest_panel.png")
+imgB <- image_read("figures/.tmp_fit_panel.png")
+
+
+# Trim background & set to white
+imgA <- image_trim(image_background(imgA, "white", flatten = TRUE))
+imgB <- image_trim(image_background(imgB, "white", flatten = TRUE))
+
+# create dimensions of comb plot
+target_w <- max(image_info(imgA)$width, image_info(imgB)$width)
+format_panel <- function(img, label, target_w) {
+  img %>%
+    image_extent(
+      geometry = paste0(target_w, "x", image_info(.)$height),
+      gravity = "center",
+      color = "white"
+    ) %>%
+    image_border(color = "white", geometry = "10x10") %>%
+    image_annotate(
+      label,
+      size = 130,
+      color = "black",
+      font = "sans",
+      location = "+18+12",
+      gravity = "northwest"
+    )
+}
+
+imgA <- format_panel(imgA, "A", target_w)
+imgB <- format_panel(imgB, "B", target_w)
+
+#set gap between plots
+v_gap <- image_blank(width = target_w, height = 50, color = "white")
+
+# combine plots with gap in a vertical stack
+combined <- image_append(c(imgA, v_gap, imgB), stack = TRUE)
+
+# write new comb plot
+image_write(combined, "figures/Figure_combined.png", format = "png")
+
+# remove temp plots
+file.remove("figures/.tmp_forest_panel.png", "figures/.tmp_fit_panel.png")
