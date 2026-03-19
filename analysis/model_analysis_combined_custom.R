@@ -2,8 +2,7 @@ if (!exists("Age_Levels")) {
   source("R/setup.R")
 }
 
-# Custom combined A+B figure using current tuned specs.
-# Writes to distinct filenames so existing pipeline outputs are untouched.
+# Custom combined A+B figure
 
 data_rphi <- read_csv("data/data_hic_RPHI.csv") %>%
   mutate(
