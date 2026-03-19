@@ -204,7 +204,7 @@ g_hmpv
 #####################################################################
 ### Combine plots
 #####################################################################
-
+library(ggpubr)
 ggarrange(g_RSV, g_piv, g_hmpv, ncol = 1)
 ggsave("figures/each_virus_forestplot.png", height = 8, width = 6)
 

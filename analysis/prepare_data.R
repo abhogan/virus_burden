@@ -31,6 +31,8 @@ hic_burden <- hic_burden_raw %>%
   summarise(across(where(is.integer), ~ sum(.x, na.rm = TRUE))) %>%
   ungroup()
 
+# number of positive detections
+x <- summarise(hic_burden, sum = RSV_Total + PIV_Total + IFV_Total + hMPV)
 ######################################################################
 ### prepare data: studies with all 4 pathogens
 ######################################################################

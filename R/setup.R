@@ -36,6 +36,15 @@ Age_Levels <- c(
   "Older Adult"
 )
 
+Age_Levels2 <- c(
+  "Infant",
+  "Infant Toddler",
+  "Toddler",
+  "Preschooler",
+  "Adult",
+  "Older Adult"
+)
+
 
 replace_consecutive_repeats_tbl <- function(x, empty = "") {
   tibble(x) |>
