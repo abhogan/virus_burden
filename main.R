@@ -20,6 +20,3 @@ source("analysis/model_analysis_hosp.R")
 
 # model analysis each pathogen
 source("analysis/model_analysis_each_pathogen.R")
-
-print('done')
-

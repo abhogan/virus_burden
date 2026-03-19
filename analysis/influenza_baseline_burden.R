@@ -10,7 +10,6 @@ library(stringr)
 #   Principal-Diagnosis-cube-2023-24.xlsx
 #   Sheet: "PDx Counts Data July-June"
 #
-# Workflow:
 # 1) Filter rows to user-supplied ICD codes (flexible 3/4/5-digit input).
 # 2) Save filtered rows to CSV.
 # 3) Collapse Male/Female/Other by summing separations.
@@ -95,7 +94,7 @@ map_pdx_age_to_bucket <- function(x) {
   NA_character_
 }
 
-# Canonical bucket order that matches PDx outputs.
+# bucket order that matches PDx outputs.
 pdx_bucket_levels <- c(
   "Age under 1",
   "Age 1-4 yrs",
@@ -432,12 +431,3 @@ p_pop <- ggplot(
   )
 
 ggsave(population_plot_output_png, p_pop, width = 12, height = 6, dpi = 300, bg = "white")
-
-message("Saved: ", filtered_output_csv)
-message("Saved: ", collapsed_output_csv)
-message("Saved: ", plot_output_png)
-message("Saved: ", abs_population_output_csv)
-message("Saved: ", rate_output_csv)
-message("Saved: ", rate_plot_output_png)
-message("Saved: ", age_mapping_qc_output_csv)
-message("Saved: ", population_plot_output_png)
