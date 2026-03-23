@@ -2,10 +2,11 @@ library(tidyverse)
 library(dplyr)
 library(tidyr)
 library(ggplot2)
+library(ggpubr)
 library(lme4)
 library(forestploter)
 library(grid)
-library(colorspace)
+library(magick)
 
 tm <- forest_theme(base_size = 12,
                    refline_col = "darkred",
@@ -32,15 +33,6 @@ Age_Levels <- c(
   "Toddler",
   "Preschooler",
   "Child",
-  "Adult",
-  "Older Adult"
-)
-
-Age_Levels2 <- c(
-  "Infant",
-  "Infant Toddler",
-  "Toddler",
-  "Preschooler",
   "Adult",
   "Older Adult"
 )

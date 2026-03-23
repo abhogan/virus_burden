@@ -15,8 +15,14 @@ source("analysis/produce_summary_plots_hosp.R")
 # main model analysis (all 4 viruses only)
 source("analysis/model_analysis.R")
 
+# custom combined figure layout
+source("analysis/model_analysis_combined_custom.R")
+
 # data restricted to severe only (and all 4 viruses)
 source("analysis/model_analysis_hosp.R")
 
 # model analysis each pathogen
 source("analysis/model_analysis_each_pathogen.R")
+
+# influenza baseline burden analysis
+source("analysis/influenza_baseline_burden.R")
