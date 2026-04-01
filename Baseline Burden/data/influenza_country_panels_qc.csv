@@ -1,0 +1,14 @@
+country,item,value
+Australia,source_file,data/influenza_baseline_rates_by_age_categories_2023_24.csv
+Australia,method,fallback to precomputed Australia coarse-bin rates because diagnosis workbook was not found
+United States,season_filter,2023-2024
+United States,excluded_age_group,All Ages
+United States,measure_column,Hospitalization Rate
+United Kingdom,season_window_start,2023-07-01
+United Kingdom,season_window_end,2024-06-30
+United Kingdom,geography,England
+United Kingdom,aggregation_rule,sum of weekly rates across season window
+United Kingdom,measure_column,metric_value
+United Kingdom,weeks_per_age_band,52
+Figure,panel_layout,three equal-width arranged panels
+Figure,bar_width,0.64 on shared 0.5-8.5 x-range
