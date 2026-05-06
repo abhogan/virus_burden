@@ -57,7 +57,7 @@ p <- ggplot(df_prop_long, aes(x = Age_Category, y = Proportion)) +
   labs(
     x = "Age Category",
     y = "Proportion of detections",
-    size = "Number of positive cases"
+    size = "Number of\npositive\ncases"
   ) +
   th +
   theme(

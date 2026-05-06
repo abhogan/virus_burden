@@ -33,7 +33,7 @@ panel_label_size <- 95
 panel_label_offset <- "+16+10"
 vertical_gap_px <- 72
 combined_width_scale <- 1.28
-top_panel_scale <- 1.10
+top_panel_scale <- combined_width_scale
 
 top_img <- image_trim(image_background(image_read(top_panel_path), "white", flatten = TRUE))
 bottom_img <- image_trim(image_background(image_read(country_panels_plot_path), "white", flatten = TRUE))
