@@ -319,6 +319,15 @@ rsv_overlay <- build_absprop_overlay(data_rsv, "RSV_Total", "IFV_Total")
 piv_overlay <- build_absprop_overlay(data_piv, "PIV_Total", "IFV_Total")
 hmpv_overlay <- build_absprop_overlay(data_hmpv, "hMPV", "IFV_Total")
 
+model_fit_each_virus_absprop_main <- bind_rows(
+  hmpv_overlay %>% mutate(Section = "C", Measure = "hMPV"),
+  piv_overlay %>% mutate(Section = "C", Measure = "PIV"),
+  rsv_overlay %>% mutate(Section = "C", Measure = "RSV")
+) %>%
+  select(Section, Measure, Age_Category, Estimate, Lower, Upper)
+
+write_csv(model_fit_each_virus_absprop_main, "data/model_fit_each_virus_absprop_main.csv")
+
 p_rsv_absprop <- build_absprop_panel(
   data = data_rsv,
   prop_col = "RSV_prop",

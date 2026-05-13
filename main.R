@@ -21,6 +21,9 @@ source("analysis/model_analysis_combined_custom.R")
 # data restricted to severe only (and all 4 viruses)
 source("analysis/model_analysis_hosp.R")
 
+# absolute proportion results table
+source("analysis/results_absolute_proportion_table.R")
+
 # stacked combined figure layout
 source("analysis/stacked_combined_plots.R")
 

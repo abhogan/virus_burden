@@ -43,6 +43,18 @@ out_absolute <- data.frame(Age_Category = Age_Levels,
   mutate(nonIFV_Total = 0,
          Combined_Total = 1)
 
+model_fit_absolute_main <- out_absolute %>%
+  transmute(
+    Section = "A",
+    Measure = "Non-influenza",
+    Age_Category,
+    Estimate,
+    Lower,
+    Upper
+  )
+
+write_csv(model_fit_absolute_main, "data/model_fit_absolute_main.csv")
+
 p1 <- readRDS("figures/proportion_nonIFV_combined.rds")
 
 p2 <- p1 +
