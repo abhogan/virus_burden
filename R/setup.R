@@ -16,7 +16,6 @@ tm <- forest_theme(base_size = 12,
                    summary_fill = "#006400",
                    summary_col = "#006400")
 
-
 cols1 <- c(
   "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
   "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf",
@@ -28,7 +27,7 @@ cols1 <- c(
 
 
 Age_Levels <- c(
-  "Infant",
+  "Young Infant",
   "Infant Toddler",
   "Toddler",
   "Preschooler",
@@ -37,15 +36,12 @@ Age_Levels <- c(
   "Older Adult"
 )
 
-
 replace_consecutive_repeats_tbl <- function(x, empty = "") {
   tibble(x) |>
     mutate(out = if_else(x != lag(x, default = NA_character_) | row_number() == 1,
                          x, empty)) |>
     pull(out)
 }
-
-
 
 theme_set(theme_bw(base_size = 14))
 

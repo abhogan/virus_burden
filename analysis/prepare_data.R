@@ -2,7 +2,8 @@
 ### read in raw data and clean up
 ######################################################################
 
-hic_burden_raw <- readxl::read_excel("Virus Burden Data Collection.xlsx", sheet = "FINAL HIC DATA")
+hic_burden_raw <- readxl::read_excel("raw_data/Virus Burden Data Collection.xlsx", sheet = "FINAL HIC DATA") %>%
+  mutate(Age_Category = if_else(Age_Category == "Infant", "Young Infant", Age_Category))
 
 colnames(hic_burden_raw)
 
@@ -10,7 +11,7 @@ hic_burden <- hic_burden_raw %>%
   # filter out repeated subsets
   filter(Set %in% c("Main", "Main-w-sub", "Multiple")) %>%
   # select desired columns
-  select(Study_ID, Author, Year, Viruses_Included, Severity, Age_Category, RSV_Comb, RSV_A, RSV_B, PIV_Comb, PIV1, PIV2, PIV3, PIV4, hMPV, IFV_Comb, IFVA, H1N1, H3N2, IFVB, IFVC, RSV_Total, PIV_Total, IFV_Total) %>%
+  select(Set, Study_ID, Author, Year, Viruses_Included, Severity, Age_Category, RSV_Comb, RSV_A, RSV_B, PIV_Comb, PIV1, PIV2, PIV3, PIV4, hMPV, IFV_Comb, IFVA, H1N1, H3N2, IFVB, IFVC, RSV_Total, PIV_Total, IFV_Total) %>%
   # filter out rows that don't have an age category
   filter(!is.na(Age_Category) & Age_Category != "") %>%
   # tidy up age category names
@@ -23,11 +24,9 @@ hic_burden <- hic_burden_raw %>%
     Age_Category = str_trim(Age_Category),
     Age_Category = str_to_title(Age_Category)
   ) %>%
-  # filter out rows with 0 influenza cases
-  #filter(IFV_Total != 0) %>%
   # sum across age groups
   mutate(across(RSV_Comb:IFV_Total, as.integer)) %>%
-  group_by(Study_ID, Age_Category, Author, Year, Severity, Viruses_Included) %>%
+  group_by(Set, Study_ID, Age_Category, Author, Year, Severity, Viruses_Included) %>%
   summarise(across(where(is.integer), ~ sum(.x, na.rm = TRUE))) %>%
   ungroup()
 

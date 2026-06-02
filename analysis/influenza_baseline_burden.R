@@ -17,9 +17,9 @@ library(stringr)
 # 5) Plot separations by age group.
 # -------------------------------------------------------------------
 
-input_file <- "Principal-Diagnosis-cube-2023-24.xlsx"
+input_file <- "Baseline Burden/Principal-Diagnosis-cube-2023-24.xlsx"
 input_sheet <- "PDx Counts Data July-June"
-abs_file <- "ABS_Australia_age_structure_in_2024.xlsx"
+abs_file <- "Baseline Burden/ABS_Australia_age_structure_in_2024.xlsx"
 abs_sheet <- "Sheet1"
 
 # Flexible ICD input list: update this vector as needed.

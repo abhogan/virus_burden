@@ -124,16 +124,4 @@ ggplot(data = dat_reformat, aes(x= value, y = rownum)) +
         axis.text.y = element_text(size = 13)) +
   th
 
-# ggplot(data = showfit, aes(x= nonIFV_Total/Combined_Total, y = rownum)) +
-#   geom_point(col = 'red3') +
-#   geom_point(aes(x = plogis(fit), y = rownum), col = "blue2") +
-#   geom_errorbarh(aes(xmin = plogis(lower), xmax = plogis(upper)), col = "blue2") +
-#   labs(x = "probability",
-#        y = "observation (ordered)") +
-#   scale_y_continuous(breaks = c(1:76),
-#                      labels = ages, trans = "reverse") +
-#   theme(axis.text.x = element_text(size = 13),
-#         axis.text.y = element_text(size = 13)) +
-#   th
-
 ggsave("figures/fit_data_points_hosp.png", height = 12, width = 10)

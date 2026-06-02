@@ -63,28 +63,6 @@ ggplot(df_prop_long, aes(x = Age_Category, y = Proportion)) +
 
 ggsave("figures/proportions_hosp.png", height = 6, width = 12)
 
-#####################################################################
-
-#convert to long form
-df_long <- df %>%
-  select(
-    Study_ID, Author, Year, Age_Category, Combined_Total,
-    hMPV_IFV_ratio, RSV_IFV_ratio, PIV_IFV_ratio
-  ) %>%
-  pivot_longer(
-    cols = c(hMPV_IFV_ratio, RSV_IFV_ratio, PIV_IFV_ratio),
-    names_to = "Virus",
-    values_to = "Ratio"
-  ) %>%
-  mutate(
-    Virus = recode(
-      Virus,
-      hMPV_IFV_ratio = "hMPV",
-      RSV_IFV_ratio  = "RSV",
-      PIV_IFV_ratio  = "PIV"
-    ),
-    Author_Year = paste0(Author, " (", Year, ")"))
-
 #----- Plot: proportion of total viruses that are non-influenza -----
 p1 <- ggplot(df, aes(x = Age_Category, y = nonIFV_Total/Combined_Total)) +
   #geom_line(aes(group = Study_ID))+

@@ -65,7 +65,6 @@ p2
 illustrate_model_fit <- p2
 print(illustrate_model_fit)
 
-
 ggsave("figures/illustrate_model_fit.png", illustrate_model_fit, height = 6, width = 10, dpi=300, bg="white")
 
 out[1,] <- c("Infant", 1, 1, 1)
@@ -95,8 +94,6 @@ forestplot_main_plot <- forestploter::forest(out[,c(1,5,6)],
 
 print(forestplot_main_plot)
 ggsave("figures/forestplot_main.png", forestplot_main_plot, height = 6, width = 10, dpi=300, bg="white")
-
-
 
 showfit <- predict(fit_4virus, type = "link", se.fit = TRUE)
 showfit$upper = showfit$fit + 1.96*showfit$se.fit
