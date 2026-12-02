@@ -15,7 +15,11 @@ data_rphi <- read_csv("data/data_hic_RPHI.csv") %>%
 fit_4virus <- glmer(
   cbind(nonIFV_Total, IFV_Total) ~ Age_Category + (1 | Study_ID),
   family = "binomial",
-  data = data_rphi
+  data = data_rphi,
+  control = glmerControl(
+    optimizer = "bobyqa",
+    optCtrl = list(maxfun = 1e5)
+  )
 )
 
 p <- summary(fit_4virus)$coefficients

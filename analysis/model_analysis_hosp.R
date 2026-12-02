@@ -101,7 +101,7 @@ showfit$lower = showfit$fit - 1.96*showfit$se.fit
 
 showfit <- cbind(data_rphi, showfit) %>%
   arrange(Age_Category, fit) %>%
-  mutate(rownum  = 1:52)
+  mutate(rownum  = 1:44)
 
 ages <- showfit$Age_Category
 ages <- replace_consecutive_repeats_tbl(ages)
@@ -118,7 +118,7 @@ ggplot(data = dat_reformat, aes(x= value, y = rownum)) +
   labs(x = "probability",
        y = "observation (ordered)",
        col = "") +
-  scale_y_continuous(breaks = c(1:52),
+  scale_y_continuous(breaks = c(1:44),
                      labels = ages, trans = "reverse") +
   theme(axis.text.x = element_text(size = 13),
         axis.text.y = element_text(size = 13)) +

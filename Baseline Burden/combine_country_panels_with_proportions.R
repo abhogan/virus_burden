@@ -76,5 +76,6 @@ v_gap <- image_blank(width = target_width, height = vertical_gap_px, color = "wh
 combined <- image_append(c(top_img, v_gap, bottom_img), stack = TRUE)
 
 image_write(combined, path = combined_output_png, format = "png")
+image_write(combined, path = "figures/Fig2.png", format = "png")
 
 message("Saved: ", combined_output_png)

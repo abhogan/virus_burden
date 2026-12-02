@@ -26,9 +26,18 @@ cols1 <- c(
 )
 
 
+# Age_Levels <- c(
+#   "Young Infant",
+#   "Infant Toddler",
+#   "Toddler",
+#   "Preschooler",
+#   "Child",
+#   "Adult",
+#   "Older Adult"
+# )
+
 Age_Levels <- c(
-  "Young Infant",
-  "Infant Toddler",
+  "Infant",
   "Toddler",
   "Preschooler",
   "Child",

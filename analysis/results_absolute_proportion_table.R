@@ -174,7 +174,7 @@ draw_table <- function(table_data, title, x, y, width, height, col_widths = NULL
 }
 
 png(
-  filename = "figures/absolute_proportion_results_table.png",
+  filename = "figures/Fig5.png",
   width = 9.8,
   height = 5.4,
   units = "in",

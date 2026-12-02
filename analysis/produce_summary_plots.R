@@ -1,3 +1,12 @@
+Age_Levels <- c(
+  "Infant",
+  "Toddler",
+  "Preschooler",
+  "Child",
+  "Adult",
+  "Older Adult"
+)
+
 df <- read_csv("data/data_hic_RPHI.csv") %>%
   mutate(
     Age_Category = factor(
@@ -60,6 +69,8 @@ ggplot(df_prop_long, aes(x = Age_Category, y = Proportion)) +
   )
 
 ggsave("figures/proportions.png", height = 6, width = 12)
+ggsave("figures/Fig2.png", height = 6, width = 12)
+
 
 #----- Plot: proportion of total viruses that are non-influenza -----
 p1 <- ggplot(df, aes(x = Age_Category, y = nonIFV_Total/Combined_Total)) +
@@ -120,7 +131,7 @@ p2 <- ggplot(df, aes(x = Age_Category, y = nonIFV_Total/Combined_Total)) +
     #title = "Non-influenza : influenza medically attended detections \nby age group in high-income countries",
     x = "Age Category",
     y = "proportion of total cases\nthat are non-influenza",
-    #color = "Study ID",
+    color = "Study ID",
     size = "Number of positive cases"
   ) +
   theme_minimal(base_size = 14) +
@@ -132,4 +143,5 @@ p2 <- ggplot(df, aes(x = Age_Category, y = nonIFV_Total/Combined_Total)) +
 p2
 
 saveRDS(p2, "figures/proportion_nonIFV_combined_cols.rds")
-ggsave("figures/proportion_nonIFV_combined_cols.png", height = 6, width = 11)
+ggsave("figures/proportion_nonIFV_combined_cols.png", height = 6.5, width = 11)
+ggsave("figures/FigS1.png", height = 6.5, width = 11)

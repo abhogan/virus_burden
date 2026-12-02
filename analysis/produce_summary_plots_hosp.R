@@ -1,3 +1,12 @@
+Age_Levels <- c(
+  "Infant",
+  "Toddler",
+  "Preschooler",
+  "Child",
+  "Adult",
+  "Older Adult"
+)
+
 df <- read_csv("data/data_hic_hosp.csv") %>%
   mutate(
     Age_Category = factor(
@@ -100,3 +109,4 @@ p1
 saveRDS(p1, "figures/proportion_nonIFV_combined_hosp.rds")
 
 ggsave("figures/proportion_nonIFV_combined_hosp.png", height = 6, width = 11)
+

@@ -31,4 +31,6 @@ source("analysis/results_absolute_proportion_table.R")
 source("analysis/stacked_combined_plots.R")
 
 # influenza baseline burden analysis
-source("analysis/influenza_baseline_burden.R")
+source("Baseline Burden/influenza_country_panels.R")
+source("Baseline Burden/render_proportions_panel_for_combined.R")
+source("Baseline Burden/combine_country_panels_with_proportions.R")

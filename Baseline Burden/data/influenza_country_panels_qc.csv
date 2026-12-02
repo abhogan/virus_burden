@@ -1,6 +1,6 @@
 country,item,value
-Australia,source_file,data/influenza_baseline_rates_by_age_categories_2023_24.csv
-Australia,method,fallback to precomputed Australia coarse-bin rates because diagnosis workbook was not found
+Australia,source_file,Baseline Burden/Principal-Diagnosis-cube-2023-24.xlsx
+Australia,method,derived from diagnosis workbook and ABS ERP workbook
 United States,season_filter,2023-2024
 United States,excluded_age_group,All Ages
 United States,measure_column,Hospitalization Rate

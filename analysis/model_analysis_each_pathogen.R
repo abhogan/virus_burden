@@ -164,7 +164,7 @@ data_rsv <- build_each_virus_subset(
 # fit number of RSV out of number of RSV plus influenza, where the outcome is the proportion of cases that are positive on the logit scale (i.e. log odds)
 fit_rsv <- glmer(cbind(RSV_Total, IFV_Total) ~ Age_Category + (1 | Study_ID),
                  family = "binomial",
-                 data = data_rphi)
+                 data = data_rsv)
 
 summary(fit_rsv)
 
@@ -181,7 +181,7 @@ p_RSV <- forestploter::forest(out[,c(1,5,6)],
                           ci_column = 2,
                           ref_line = 1,
                           xlim = c(0,1.25),
-                          ticks_at = c(0,0.25,0.5,0.75,1.25),
+                          ticks_at = c(0,0.25,0.5,0.75,1,1.25),
                           theme = tm)
 
 g_RSV <- insert_text(p_RSV,
@@ -216,7 +216,7 @@ data_piv <- build_each_virus_subset(
 
 fit_piv <- glmer(cbind(PIV_Total, IFV_Total) ~ Age_Category + (1 | Study_ID),
                  family = "binomial",
-                 data = data_rphi)
+                 data = data_piv)
 
 p <- summary(fit_piv)$coefficients
 
@@ -264,7 +264,7 @@ data_hmpv <- build_each_virus_subset(
 
 fit_hmpv <- glmer(cbind(hMPV, IFV_Total) ~ Age_Category + (1 | Study_ID),
                   family = "binomial",
-                  data = data_rphi)
+                  data = data_hmpv)
 
 summary(fit_hmpv)
 
@@ -309,6 +309,7 @@ g_hmpv
 
 ggarrange(g_RSV, g_piv, g_hmpv, ncol = 1)
 ggsave("figures/each_virus_forestplot.png", height = 8, width = 6)
+ggsave("figures/Fig4.png", height = 8, width = 6)
 
 #####################################################################
 ### Absolute proportion scatter plots for each pathogen
@@ -374,6 +375,14 @@ ggsave(
   bg = "white"
 )
 
+ggsave(
+  "figures/FigS3.png",
+  each_virus_absprop_ABC,
+  height = 7.7,
+  width = 4.5,
+  dpi = 300,
+  bg = "white"
+)
 
 # OPTIONAL: combine the forest plots and scatter into combined figure
 # set to 1 for combined

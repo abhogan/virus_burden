@@ -1,3 +1,12 @@
+Age_Levels <- c(
+  "Infant",
+  "Toddler",
+  "Preschooler",
+  "Child",
+  "Adult",
+  "Older Adult"
+)
+
 data_rphi <- read_csv("data/data_hic_RPHI.csv")%>%
   mutate(
     Age_Category = factor(
@@ -8,9 +17,20 @@ data_rphi <- read_csv("data/data_hic_RPHI.csv")%>%
 # model relationship between aggregated non-influenza to influenza
 fit_4virus <- glmer(cbind(nonIFV_Total, IFV_Total) ~ Age_Category + (1 | Study_ID),
                   family = "binomial",
-                  data = data_rphi)
+                  data = data_rphi,
+                  control = glmerControl(
+                    optimizer = "bobyqa",
+                    optCtrl = list(maxfun = 1e5)
+                  ))
 
 summary(fit_4virus)
+
+#x <- data_rphi %>%
+#  mutate(Age_Category = relevel(Age_Category, ref = "Toddler"))
+
+#fit_4virus <- glmer(cbind(nonIFV_Total, IFV_Total) ~ Age_Category + (1 | Study_ID),
+#      family = "binomial",
+#      data = x)
 
 p <- summary(fit_4virus)$coefficients
 
@@ -43,6 +63,8 @@ out_absolute <- data.frame(Age_Category = Age_Levels,
   mutate(nonIFV_Total = 0,
          Combined_Total = 1)
 
+saveRDS(out_absolute, "data/model_fit_out_absolute.rds")
+
 model_fit_absolute_main <- out_absolute %>%
   transmute(
     Section = "A",
@@ -66,6 +88,8 @@ illustrate_model_fit <- p2
 print(illustrate_model_fit)
 
 ggsave("figures/illustrate_model_fit.png", illustrate_model_fit, height = 6, width = 10, dpi=300, bg="white")
+
+
 
 out[1,] <- c("Infant", 1, 1, 1)
 
@@ -101,7 +125,7 @@ showfit$lower = showfit$fit - 1.96*showfit$se.fit
 
 showfit <- cbind(data_rphi, showfit) %>%
   arrange(Age_Category, fit) %>%
-  mutate(rownum  = 1:80)
+  mutate(rownum  = 1:71)
 
 ages <- showfit$Age_Category
 ages <- replace_consecutive_repeats_tbl(ages)
@@ -118,13 +142,14 @@ ggplot(data = dat_reformat, aes(x= value, y = rownum)) +
   labs(x = "probability",
        y = "observation (ordered)",
        col = "") +
-  scale_y_continuous(breaks = c(1:80),
+  scale_y_continuous(breaks = c(1:71),
                      labels = ages, trans = "reverse") +
   theme(axis.text.x = element_text(size = 13),
         axis.text.y = element_text(size = 13)) +
   th
 
 ggsave("figures/fit_data_points.png", height = 12, width = 10)
+ggsave("figures/FigS4.png", height = 12, width = 10)
 
 # ==========================================================
 ### Combine Forest Plot and Illustrate Model Fit ###
@@ -213,6 +238,8 @@ combined <- image_append(c(imgA, v_gap, imgB), stack = TRUE)
 
 # write new comb plot
 image_write(combined, "figures/Figure_combined.png", format = "png")
+image_write(combined, "figures/Fig3.png", format = "png")
 
 # remove temp plots
 file.remove("figures/.tmp_forest_panel.png", "figures/.tmp_fit_panel.png")
+

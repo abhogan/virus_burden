@@ -1,19 +1,19 @@
 country,source_file,source_label,period,measure,age_group,cases,population,rate_per_100k
-Australia,data/influenza_baseline_rates_by_age_categories_2023_24.csv,Australian PDx July-June hospital separations,2023-2024,hospital_separation_rate_per_100k,<1 year,1060,284931.2,372.0196314057569
-Australia,data/influenza_baseline_rates_by_age_categories_2023_24.csv,Australian PDx July-June hospital separations,2023-2024,hospital_separation_rate_per_100k,1-4 years,2942,1224895.28,240.18379758961925
-Australia,data/influenza_baseline_rates_by_age_categories_2023_24.csv,Australian PDx July-June hospital separations,2023-2024,hospital_separation_rate_per_100k,5-19 years,4043,5019927.310000001,80.53901481692967
-Australia,data/influenza_baseline_rates_by_age_categories_2023_24.csv,Australian PDx July-June hospital separations,2023-2024,hospital_separation_rate_per_100k,20-64 years,8496,16380510.680000003,51.86651482345603
-Australia,data/influenza_baseline_rates_by_age_categories_2023_24.csv,Australian PDx July-June hospital separations,2023-2024,hospital_separation_rate_per_100k,65+ years,7717,4802730.339999998,160.67943552291973
+Australia,Baseline Burden/Principal-Diagnosis-cube-2023-24.xlsx,Australian PDx July-June hospital separations,2023-2024,hospital_separation_rate_per_100k,<1 year,1060,284931.2,372.0196314057569
+Australia,Baseline Burden/Principal-Diagnosis-cube-2023-24.xlsx,Australian PDx July-June hospital separations,2023-2024,hospital_separation_rate_per_100k,1-4 years,2942,1224895.28,240.18379758961925
+Australia,Baseline Burden/Principal-Diagnosis-cube-2023-24.xlsx,Australian PDx July-June hospital separations,2023-2024,hospital_separation_rate_per_100k,5-19 years,4043,5019927.31,80.5390148169297
+Australia,Baseline Burden/Principal-Diagnosis-cube-2023-24.xlsx,Australian PDx July-June hospital separations,2023-2024,hospital_separation_rate_per_100k,20-64 years,8496,16380510.68,51.86651482345604
+Australia,Baseline Burden/Principal-Diagnosis-cube-2023-24.xlsx,Australian PDx July-June hospital separations,2023-2024,hospital_separation_rate_per_100k,65+ years,7717,4802730.34,160.67943552291968
 United States,Baseline Burden/US-cdc-flu-disease-burden-past-season-estimates.csv,CDC influenza burden estimates,2023-2024,hospitalization_rate_per_100k,0-4 years,17820,18511160,96.3
 United States,Baseline Burden/US-cdc-flu-disease-burden-past-season-estimates.csv,CDC influenza burden estimates,2023-2024,hospitalization_rate_per_100k,5-17 years,22550,54320701,41.5
 United States,Baseline Burden/US-cdc-flu-disease-burden-past-season-estimates.csv,CDC influenza burden estimates,2023-2024,hospitalization_rate_per_100k,18-49 years,87903,140303491,62.7
 United States,Baseline Burden/US-cdc-flu-disease-burden-past-season-estimates.csv,CDC influenza burden estimates,2023-2024,hospitalization_rate_per_100k,50-64 years,89548,62531182,143.2
 United States,Baseline Burden/US-cdc-flu-disease-burden-past-season-estimates.csv,CDC influenza burden estimates,2023-2024,hospitalization_rate_per_100k,65+ years,216992,59248361,366.2
-United Kingdom,Baseline Burden/ukhsa-chart-download.csv,UKHSA England weekly influenza hospital admission rates,2023-07-01 to 2024-06-30,season_total_hospital_admission_rate_per_100k,0-4 years,,,194.62999999999997
+United Kingdom,Baseline Burden/ukhsa-chart-download.csv,UKHSA England weekly influenza hospital admission rates,2023-07-01 to 2024-06-30,season_total_hospital_admission_rate_per_100k,0-4 years,,,194.63
 United Kingdom,Baseline Burden/ukhsa-chart-download.csv,UKHSA England weekly influenza hospital admission rates,2023-07-01 to 2024-06-30,season_total_hospital_admission_rate_per_100k,5-14 years,,,46.88
-United Kingdom,Baseline Burden/ukhsa-chart-download.csv,UKHSA England weekly influenza hospital admission rates,2023-07-01 to 2024-06-30,season_total_hospital_admission_rate_per_100k,15-44 years,,,52.84999999999999
-United Kingdom,Baseline Burden/ukhsa-chart-download.csv,UKHSA England weekly influenza hospital admission rates,2023-07-01 to 2024-06-30,season_total_hospital_admission_rate_per_100k,45-54 years,,,52.52999999999999
+United Kingdom,Baseline Burden/ukhsa-chart-download.csv,UKHSA England weekly influenza hospital admission rates,2023-07-01 to 2024-06-30,season_total_hospital_admission_rate_per_100k,15-44 years,,,52.85
+United Kingdom,Baseline Burden/ukhsa-chart-download.csv,UKHSA England weekly influenza hospital admission rates,2023-07-01 to 2024-06-30,season_total_hospital_admission_rate_per_100k,45-54 years,,,52.53
 United Kingdom,Baseline Burden/ukhsa-chart-download.csv,UKHSA England weekly influenza hospital admission rates,2023-07-01 to 2024-06-30,season_total_hospital_admission_rate_per_100k,55-64 years,,,75.05
 United Kingdom,Baseline Burden/ukhsa-chart-download.csv,UKHSA England weekly influenza hospital admission rates,2023-07-01 to 2024-06-30,season_total_hospital_admission_rate_per_100k,65-74 years,,,99.16
-United Kingdom,Baseline Burden/ukhsa-chart-download.csv,UKHSA England weekly influenza hospital admission rates,2023-07-01 to 2024-06-30,season_total_hospital_admission_rate_per_100k,75-84 years,,,211.58999999999997
+United Kingdom,Baseline Burden/ukhsa-chart-download.csv,UKHSA England weekly influenza hospital admission rates,2023-07-01 to 2024-06-30,season_total_hospital_admission_rate_per_100k,75-84 years,,,211.59
 United Kingdom,Baseline Burden/ukhsa-chart-download.csv,UKHSA England weekly influenza hospital admission rates,2023-07-01 to 2024-06-30,season_total_hospital_admission_rate_per_100k,85+ years,,,395.15999999999997

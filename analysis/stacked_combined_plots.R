@@ -1,6 +1,5 @@
-if (!exists("Age_Levels")) {
-  source("R/setup.R")
-}
+
+source("R/setup.R")
 
 # Create a stacked A+B figure that overlays OG and HOSP model outputs.
 
@@ -19,8 +18,11 @@ make_model_outputs <- function(input_csv) {
   fit_4virus <- glmer(
     cbind(nonIFV_Total, IFV_Total) ~ Age_Category + (1 | Study_ID),
     family = "binomial",
-    data = data_rphi
-  )
+    data = data_rphi,
+    control = glmerControl(
+      optimizer = "bobyqa",
+      optCtrl = list(maxfun = 1e5)
+  ))
 
   p <- summary(fit_4virus)$coefficients
   out <- data.frame(
@@ -50,8 +52,11 @@ make_model_outputs <- function(input_csv) {
   fit_4virus_absolute <- glmer(
     cbind(nonIFV_Total, IFV_Total) ~ 0 + Age_Category + (1 | Study_ID),
     family = "binomial",
-    data = data_rphi
-  )
+    data = data_rphi,
+    control = glmerControl(
+      optimizer = "bobyqa",
+      optCtrl = list(maxfun = 1e5)
+  ))
 
   p_abs <- summary(fit_4virus_absolute)$coefficients
   out_absolute <- data.frame(
@@ -273,6 +278,7 @@ v_gap <- image_blank(width = target_w, height = vertical_gap_px, color = "white"
 combined <- image_append(c(imgA, v_gap, imgB), stack = TRUE)
 
 image_write(combined, "figures/Figure_combined_stacked_overlay.png", format = "png")
+image_write(combined, "figures/FigS2.png", format = "png")
 
 file.remove(
   "figures/.tmp_forest_panel_stacked_overlay.png",
